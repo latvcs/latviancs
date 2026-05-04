@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATVCS | Latvian CS Scene</title>
+  <style>
+    :root {
+      --bg1: #2a0000;
+      --bg2: #6d0000;
+      --bg3: #b00000;
+      --text: #fff7f7;
+      --muted: rgba(255, 240, 240, 0.82);
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-border: rgba(255, 255, 255, 0.16);
+      --glow: rgba(255, 60, 60, 0.92);
+      --glow-soft: rgba(255, 120, 120, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 120, 120, 0.18), transparent 24%),
+        radial-gradient(circle at 75% 25%, rgba(255, 90, 90, 0.14), transparent 18%),
+        linear-gradient(135deg, #ff2a2a 0%, #b00000 42%, #4b0000 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent 35%, rgba(0,0,0,0.15));
+      mix-blend-mode: screen;
+    }
+
+    .wrap {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0 22px;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.22), rgba(0,0,0,0.02));
+      z-index: 10;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px var(--glow), 0 0 22px var(--glow-soft);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn, .steam-btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+    }
+
+    .lang-btn:hover, .steam-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: rgba(255,255,255,0.16);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+    }
+
+    .lang-btn.active {
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 18px rgba(255, 120, 120, 0.35);
+    }
+
+    .hero {
+      min-height: calc(100vh - 90px);
+      display: grid;
+      align-items: center;
+      padding: 28px 0 52px;
+    }
+
+    .hero-card, .info-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 28px;
+      box-shadow:
+        0 16px 50px rgba(0,0,0,0.22),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 64%);
+      pointer-events: none;
+      filter: blur(8px);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.78);
+      text-shadow: 0 0 8px rgba(255,255,255,0.18);
+    }
+
+    h1, h2, p, li {
+      margin-top: 0;
+      text-shadow: 0 0 12px rgba(255, 115, 115, 0.38), 0 0 26px rgba(255, 70, 70, 0.18);
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.95;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      filter: drop-shadow(0 0 16px rgba(255, 120, 120, 0.25));
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .subhead {
+      max-width: 780px;
+      font-size: clamp(18px, 2.2vw, 24px);
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 24px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .steam-btn {
+      padding: 14px 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      font-weight: 700;
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .steam-btn.primary {
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.09));
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+      padding-bottom: 40px;
+    }
+
+    .info-card {
+      grid-column: span 6;
+      padding: 22px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .info-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .info-card h2 {
+      font-size: clamp(22px, 3vw, 32px);
+      margin-bottom: 10px;
+    }
+
+    .info-card p, .info-card li {
+      color: rgba(255,255,255,0.86);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .game-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .game-list li {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+    }
+
+    .footer {
+      padding: 18px 0 4px;
+      text-align: center;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .footer a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      text-shadow: 0 0 12px rgba(255, 120, 120, 0.5);
+    }
+
+    @media (max-width: 780px) {
+      .hero-card { padding: 24px; }
+      .info-card { grid-column: 1 / -1; }
+      .game-list { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">LATVCS</div>
+      <div class="lang-switch" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="lv">Latviešu</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ru">Русский</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <p class="eyebrow" data-i18n="eyebrow">Latvian CS scene steam group</p>
+          <h1 class="float-text" data-i18n="title">LATVCS</h1>
+          <p class="subhead float-text" data-i18n="lead">
+            A home for Latvian Counter-Strike players. We do not just play CS2. We also play CS 1.6, Source, and Condition Zero.
+          </p>
+          <div class="cta-row">
+            <a class="steam-btn primary" href="https://steamcommunity.com/groups/LATVCS" target="_blank" rel="noopener noreferrer" data-i18n="joinBtn">
+              Open Steam group
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="info-card full float-text">
+          <h2 data-i18n="aboutTitle">What this group is about</h2>
+          <p data-i18n="aboutText">
+            We keep the old and the new CS games alive. Find people to play with, share servers, and meet other players from Latvia.
+          </p>
+        </div>
+
+        <div class="info-card float-text">
+          <h2 data-i18n="gamesTitle">Games we play</h2>
+          <ul class="game-list">
+            <li>CS2</li>
+            <li>Counter-Strike 1.6</li>
+            <li>Counter-Strike: Source</li>
+            <li>Condition Zero</li>
+          </ul>
+        </div>
+
+        <div class="info-card float-text">
+          <h2 data-i18n="communityTitle">Simple, loud, and local</h2>
+          <p data-i18n="communityText">
+            The style is clean and direct. The focus is on the game, the people, and the Latvian scene.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <div class="footer float-text">
+      <p data-i18n="footerText">Join here: <a href="https://steamcommunity.com/groups/LATVCS" target="_blank" rel="noopener noreferrer">steamcommunity.com/groups/LATVCS</a></p>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      lv: {
+        eyebrow: "Latvijas CS skatuves Steam grupa",
+        title: "LATVCS",
+        lead: "Mājas vieta Latvijas Counter-Strike spēlētājiem. Mēs nespēlējam tikai CS2. Mēs spēlējam arī CS 1.6, Source un Condition Zero.",
+        joinBtn: "Atvērt Steam grupu",
+        aboutTitle: "Par ko ir šī grupa",
+        aboutText: "Mēs turam dzīvas vecās un jaunās CS spēles. Atrodi cilvēkus, ar ko spēlēt, dalies ar serveriem un satiec citus spēlētājus no Latvijas.",
+        gamesTitle: "Spēles, ko spēlējam",
+        communityTitle: "Vienkārši, skaļi un vietēji",
+        communityText: "Stils ir tīrs un tiešs. Fokuss ir uz spēli, cilvēkiem un Latvijas skatuvi.",
+        footerText: "Pievienojies šeit: https://steamcommunity.com/groups/LATVCS"
+      },
+      en: {
+        eyebrow: "Latvian CS scene Steam group",
+        title: "LATVCS",
+        lead: "A home for Latvian Counter-Strike players. We do not just play CS2. We also play CS 1.6, Source, and Condition Zero.",
+        joinBtn: "Open Steam group",
+        aboutTitle: "What this group is about",
+        aboutText: "We keep the old and the new CS games alive. Find people to play with, share servers, and meet other players from Latvia.",
+        gamesTitle: "Games we play",
+        communityTitle: "Simple, loud, and local",
+        communityText: "The style is clean and direct. The focus is on the game, the people, and the Latvian scene.",
+        footerText: "Join here: https://steamcommunity.com/groups/LATVCS"
+      },
+      ru: {
+        eyebrow: "Steam группа латвийской CS сцены",
+        title: "LATVCS",
+        lead: "Дом для латвийских игроков Counter-Strike. Мы играем не только в CS2. Мы также играем в CS 1.6, Source и Condition Zero.",
+        joinBtn: "Открыть Steam группу",
+        aboutTitle: "О чём эта группа",
+        aboutText: "Мы поддерживаем старые и новые игры CS. Здесь можно найти людей для игры, поделиться серверами и встретить других игроков из Латвии.",
+        gamesTitle: "Во что мы играем",
+        communityTitle: "Просто, громко и по-своему",
+        communityText: "Стиль простой и прямой. В центре внимания игра, люди и латвийская сцена.",
+        footerText: "Присоединиться здесь: https://steamcommunity.com/groups/LATVCS"
+      }
+    };
+
+    const buttons = document.querySelectorAll('.lang-btn');
+    const nodes = document.querySelectorAll('[data-i18n]');
+
+    function setLanguage(lang) {
+      const data = translations[lang] || translations.lv;
+      document.documentElement.lang = lang;
+      nodes.forEach(node => {
+        const key = node.getAttribute('data-i18n');
+        if (data[key]) node.innerHTML = data[key];
+      });
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    function updateFloatText() {
+      const centerY = window.innerHeight / 2;
+      document.querySelectorAll('.float-text').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const elCenter = rect.top + rect.height / 2;
+        const dist = Math.abs(centerY - elCenter);
+        const maxDist = window.innerHeight / 2;
+        const t = Math.max(0, 1 - dist / maxDist);
+        const scale = 1 + t * 0.05;
+        const opacity = 0.82 + t * 0.18;
+        el.style.transform = `scale(${scale})`;
+        el.style.opacity = opacity.toFixed(3);
+      });
+    }
+
+    window.addEventListener('scroll', updateFloatText, { passive: true });
+    window.addEventListener('resize', updateFloatText);
+    setLanguage('lv');
+    updateFloatText();
+  </script>
+</body>
+</html>
